@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Sakib's Princess Ishu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+        body { background: #fff0f3; height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; overflow: hidden; margin: 0; }
+        
+        .main-card {
+            width: 90%; max-width: 380px; background: white; padding: 35px 20px; 
+            border-radius: 30px; box-shadow: 0 15px 40px rgba(255, 77, 109, 0.3);
+            text-align: center; border: 3px solid #ff4d6d; position: relative; z-index: 10;
+        }
+
+        .names { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 35px; margin-bottom: 5px; }
+        h1 { color: #333; font-size: 22px; margin-bottom: 10px; }
+        #cryText { color: #ff4d6d; font-weight: bold; height: 30px; font-size: 20px; }
+
+        .btn-area { height: 130px; position: relative; margin-top: 20px; }
+        button { padding: 15px 35px; font-size: 18px; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; position: absolute; transition: 0.1s; }
+        
+        #yesBtn { background: #ff4d6d; color: white; left: 10%; box-shadow: 0 5px 15px rgba(255,77,109,0.4); }
+        #noBtn { background: #eee; color: #888; right: 10%; }
+
+        /* Panda Animation */
+        #panda { position: fixed; display: none; width: 120px; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); }
+
+        /* Letter Styling */
+        #letterArea { display: none; text-align: left; padding: 10px; animation: unfold 1s ease-in-out; }
+        .letter-paper { background: #fffdf0; padding: 20px; border-left: 5px solid #d4af37; box-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
+        @keyframes unfold { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+
+        .heart { position: fixed; color: #ff4d6d; animation: floatUp 4s linear infinite; z-index: 1; }
+        @keyframes floatUp { 0% { transform: translateY(110vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body onload="init()">
+
+    <img id="panda" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmo0M3Bicmd4eGV3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/6mO6N8ZpL6F8Z/giphy.gif" alt="Crying Panda">
+
+    <div class="main-card" id="card">
+        <div id="askPart">
+            <div style="font-size: 40px;">👑</div>
+            <div class="names">Sakib ❤️ Ishu</div>
+            <h1>Will you be mine forever?</h1>
+            <div id="cryText"></div>
+            
+            <div class="btn-area">
+                <button id="yesBtn" onclick="openLetter()">Yes</button>
+                <button id="noBtn" onmouseover="action(event)" ontouchstart="action(event)">No</button>
+            </div>
+        </div>
+
+        <div id="letterArea">
+            <div class="letter-paper">
+                <h2 style="font-family: 'Dancing Script', cursive; color: #d4af37; margin-top: 0;">My Dearest Ishu...</h2>
+                <p style="font-size: 16px; color: #444; line-height: 1.6;">
+                    To the most beautiful princess in the world, <br><br>
+                    Thank you for choosing me. You are my everything, my smile, and my reason to be happy. I promise to love you, protect you, and always treat you like the queen you are. <br><br>
+                    <strong>I Love You Forever! ❤️</strong><br><br>
+                    <span style="color: #888;">— Your Sakib Sir</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function init() {
+            alert("Welcome Madam, Sakib Sir's Princess 👑");
+            setInterval(createHeart, 400);
+        }
+
+        function action(e) {
+            const no = document.getElementById('noBtn');
+            const yes = document.getElementById('yesBtn');
+            const panda = document.getElementById('panda');
+            const txt = document.getElementById('cryText');
+
+            // Show Panda at touch location
+            let x = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+            let y = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+            
+            panda.style.display = 'block';
+            panda.style.left = x + 'px';
+            panda.style.top = (y - 50) + 'px';
+            
+            txt.innerHTML = "Please please 🥺😭";
+
+            // Move Button
+            no.style.position = 'fixed';
+            no.style.left = Math.random() * 70 + 10 + '%';
+            no.style.top = Math.random() * 70 + 10 + '%';
+
+            // Grow Yes Button
+            let curSize = parseFloat(window.getComputedStyle(yes).fontSize);
+            yes.style.fontSize = (curSize + 2) + 'px';
+            yes.style.padding = (curSize + 5) + 'px ' + (curSize + 20) + 'px';
+
+            setTimeout(() => { panda.style.display = 'none'; }, 1200);
+        }
+
+        function openLetter() {
+            document.getElementById('askPart').style.display = 'none';
+            document.getElementById('letterArea').style.display = 'block';
+            document.body.style.background = "#ffccd5";
+            for(let i=0; i<50; i++) setTimeout(createHeart, i*50);
+        }
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.innerHTML = '❤️'; h.className = 'heart';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            h.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
